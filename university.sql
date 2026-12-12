@@ -225,7 +225,7 @@ WHERE e.grade <> 'I' GROUP BY c.department;
 
 -- Unique student email is enforced by students.email.
 -- Index and query plan example
-CREATE INDEX idx_courses_course_code ON courses(course_code);
+-- course_code already has a UNIQUE index named unique_course_code.
 EXPLAIN SELECT s.first_name, s.last_name
 FROM students s JOIN enrollments e ON e.student_id = s.student_id
 JOIN courses c ON c.course_id = e.course_id
